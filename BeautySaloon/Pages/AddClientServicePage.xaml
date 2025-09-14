@@ -1,0 +1,35 @@
+﻿<Page x:Class="BeautySaloon.Pages.AddClientServicePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BeautySaloon.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AddClientServicePage">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Vertical" Grid.Column="1">
+            <TextBlock Text="Запись пользователя на услугу" Width="175"/>
+            <TextBlock x:Name="txtServiceTitle" HorizontalAlignment="Center" Margin="5"/>
+            <TextBlock x:Name="txtSrviceDuration" HorizontalAlignment="Center" Margin="5"/>
+
+            <TextBlock Text="Выберите клиента" HorizontalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="cmbClients" Width="175" Height="25"/>
+
+            <TextBlock Text="Выберите дату записи" HorizontalAlignment="Center" Margin="5"/>
+            <DatePicker x:Name="calDate" Margin="5" Width="200"/>
+
+            <TextBlock Text="Выберите время записи" HorizontalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="txtTime" Width="100" Text="08:00" />
+
+            <Button x:Name="btnAdd" Content="Записать" Click="btnAdd_Click" Width="175" Height="25"/>
+        </StackPanel>
+    </Grid>
+</Page>
