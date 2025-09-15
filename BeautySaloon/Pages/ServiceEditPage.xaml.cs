@@ -11,6 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
@@ -38,7 +39,7 @@ namespace BeautySaloon.Pages
             tbDiscount.Text = (service.Discount * 100).ToString();
             newImagePath = service.MainImagePath;
 
-            if (service.MainImagePath != null && service.MainImagePath.StartsWith("Услуги салона красоты"))
+            if (service.MainImagePath != null && service.MainImagePath.StartsWith(" Услуги салона красоты"))
                 imgService.Source = new BitmapImage(new Uri($"pack://application:,,,/{service.MainImagePath}"));
             else if (service.MainImagePath != null)
                 imgService.Source = new BitmapImage(new Uri(service.MainImagePath));
@@ -71,7 +72,7 @@ namespace BeautySaloon.Pages
                 selectedService.DurationInSeconds = value;
             else
             {
-                MessageBox.Show("Некорректные данные в поле длительность", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Некорректные данные в поле длительность, извинитесь", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -96,11 +97,12 @@ namespace BeautySaloon.Pages
             try
             {
                 db.SaveChanges();
+                MessageBox.Show("Успешное изменение данных о сервисе","Успех",MessageBoxButton.OK, MessageBoxImage.Information);
                 NavigationService.Navigate(new AdminPage());
             }
             catch (Exception)
             {
-                MessageBox.Show("Неизвестная ошибка", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Неизвестная ошибка, извинитесь", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

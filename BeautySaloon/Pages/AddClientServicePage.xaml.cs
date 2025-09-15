@@ -51,7 +51,10 @@ namespace BeautySaloon.Pages
             if (cmbClients.SelectedItem is ClientDisplay display)
                 clientService.ClientID = display.Client.ID;
             else
-                MessageBox.Show("Вы не выбрали клиента, извинитесь","Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            {
+                MessageBox.Show("Вы не выбрали клиента, извинитесь", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
             if (TimeSpan.TryParse(txtTime.Text, out TimeSpan time))
             {
@@ -67,7 +70,7 @@ namespace BeautySaloon.Pages
             }
             else
             {
-                MessageBox.Show("Неверный формат данных", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Неверный формат данных, извинитесь", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -75,7 +78,7 @@ namespace BeautySaloon.Pages
             {
                 db.ClientService.Add(clientService);
                 db.SaveChanges();
-                MessageBox.Show("Успешное сохранение данных", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Успешное добавление данных", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 NavigationService.Navigate(new AdminPage());
             }
             catch (Exception)

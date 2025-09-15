@@ -37,7 +37,7 @@ namespace BeautySaloon.Pages
                 newService.Title = tbTitle.Text;
             else 
             {
-                MessageBox.Show("Сервис с таким наименованием уже существует", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Сервис с таким наименованием уже существует, извинитесь", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
                 newService.Cost = decimal.Parse(tbCost.Text);
@@ -45,7 +45,7 @@ namespace BeautySaloon.Pages
                 newService.DurationInSeconds = value;
             else
             {
-                MessageBox.Show("Некорректные данные в поле длительность", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Некорректные данные в поле длительность, извинитесь", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -72,11 +72,12 @@ namespace BeautySaloon.Pages
             {
                 db.Service.Add(newService);
                 db.SaveChanges();
+                MessageBox.Show("Успешное добавление сервиса","Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 NavigationService.Navigate(new AdminPage());
             }
             catch (Exception)
             {
-                MessageBox.Show("Неизвестная ошибка", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Неизвестная ошибка, извинитесь", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
